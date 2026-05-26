@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Muthu Ruban portfolio icon">
+  <rect width="64" height="64" rx="12" fill="#070B12"/>
+  <path d="M14 18h36v28H14z" fill="#0D1117" stroke="#58A6FF" stroke-width="2"/>
+  <path d="M21 28l6 4-6 4" fill="none" stroke="#3FB950" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 38h13" stroke="#7DD3FC" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muthu Ruban · Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface2: #1c2128;
+  --border: #30363d;
+  --text: #e6edf3;
+  --muted: #7d8590;
+  --green: #3fb950;
+  --accent: #39d353;
+  --yellow: #d29922;
+  --blue: #58a6ff;
+  --red: #f85149;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: 'Syne', sans-serif;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Grid texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(63,185,80,0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(63,185,80,0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Top glow bar */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, var(--green) 30%, var(--accent) 70%, transparent 100%);
+  z-index: 200;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem; height: 56px;
+  background: rgba(13,17,23,0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: var(--font-mono);
+  font-weight: 700; font-size: 0.88rem;
+  color: var(--green); text-decoration: none;
+}
+.nav-logo span { color: var(--muted); font-weight: 400; }
+
+.nav-links { display: flex; gap: 1.8rem; list-style: none; }
+.nav-links a {
+  color: var(--muted); text-decoration: none;
+  font-size: 0.78rem; transition: color .2s;
+}
+.nav-links a:hover { color: var(--text); }
+
+.nav-cta {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  background: transparent; border: 1px solid var(--green);
+  color: var(--green); padding: .35rem 1rem;
+  border-radius: 6px; font-family: var(--font-mono);
+  font-size: 0.78rem; cursor: pointer;
+  text-decoration: none; transition: all .2s;
+}
+.nav-cta:hover { background: var(--green); color: var(--bg); }
+
+/* ── SECTIONS ── */
+section {
+  position: relative; z-index: 1;
+  max-width: 1100px; margin: 0 auto;
+  padding: 5rem 2rem;
+}
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding-top: 7rem;
+  gap: 2rem;
+}
+
+.terminal-window {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px; overflow: hidden;
+  max-width: 680px;
+}
+
+.terminal-bar {
+  background: var(--surface2);
+  padding: .6rem 1rem;
+  display: flex; align-items: center; gap: .5rem;
+  border-bottom: 1px solid var(--border);
+}
+.dot { width: 12px; height: 12px; border-radius: 50%; }
+.dot.r { background: #ff5f56; }
+.dot.y { background: #ffbd2e; }
+.dot.g { background: #27c93f; }
+.terminal-title { flex: 1; text-align: center; color: var(--muted); font-size: .72rem; }
+
+.terminal-body { padding: 1.5rem; font-size: .83rem; line-height: 2; }
+.t-prompt { color: var(--green); }
+.t-dim { color: var(--muted); }
+.t-cmd { color: var(--text); }
+.t-out { color: var(--muted); font-size: .8rem; }
+.t-link { color: var(--blue); text-decoration: none; }
+.t-link:hover { text-decoration: underline; }
+
+.t-name {
+  font-family: var(--font-display);
+  font-size: 2.1rem; font-weight: 800;
+  background: linear-gradient(135deg, var(--green) 0%, var(--blue) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; display: block; line-height: 1.2;
+  margin: .3rem 0 .5rem;
+}
+
+.cursor {
+  display: inline-block; width: 8px; height: 14px;
+  background: var(--green);
+  animation: blink 1s step-end infinite;
+  vertical-align: middle; margin-left: 2px;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.hero-ctas { display: flex; gap: .8rem; flex-wrap: wrap; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .55rem 1.1rem; border-radius: 8px;
+  font-family: var(--font-mono); font-size: .78rem;
+  text-decoration: none; transition: all .18s;
+  cursor: pointer; border: none;
+}
+.btn-primary { background: var(--green); color: var(--bg); font-weight: 700; }
+.btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+.btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
+.btn-ghost:hover { border-color: var(--muted); background: var(--surface); transform: translateY(-1px); }
+
+/* ── SECTION LABELS ── */
+.section-head { margin-bottom: 2rem; }
+.section-tag {
+  color: var(--green); font-size: .72rem; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase; margin-bottom: .35rem;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: 1.75rem; font-weight: 800; color: var(--text);
+}
+
+/* ── PIPELINE CONTAINER ── */
+.pipeline-run {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px; overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.run-header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1.5rem;
+}
+
+.run-trigger { font-size: .78rem; color: var(--muted); }
+.run-trigger strong {
+  display: flex; align-items: center; gap: .4rem;
+  margin-top: .25rem; color: var(--text);
+}
+
+.pill-sha {
+  background: rgba(88,166,255,.13); color: var(--blue);
+  padding: .1rem .5rem; border-radius: 4px; font-size: .72rem; font-weight: 600;
+}
+.pill-branch {
+  background: rgba(63,185,80,.13); color: var(--green);
+  padding: .1rem .5rem; border-radius: 4px; font-size: .72rem; font-weight: 600;
+}
+
+.run-meta { display: flex; gap: 2rem; margin-left: auto; }
+.meta-item label { display: block; color: var(--muted); font-size: .7rem; margin-bottom: .15rem; }
+.meta-item .val { font-weight: 600; font-size: .82rem; }
+
+.status-badge { display: inline-flex; align-items: center; gap: .35rem; font-size: .82rem; font-weight: 600; }
+.s-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.s-dot.complete { background: var(--green); }
+.s-dot.running { background: var(--yellow); animation: pulse 1.4s ease-in-out infinite; }
+.s-dot.pending { background: var(--muted); }
+@keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:.5; transform:scale(.75); } }
+
+/* ── GRAPH AREA ── */
+.pipeline-graph-wrap { padding: 1.5rem; overflow-x: auto; }
+
+.wf-name { font-weight: 700; font-size: .92rem; color: var(--text); margin-bottom: .2rem; }
+.wf-trigger { font-size: .72rem; color: var(--muted); margin-bottom: 1.5rem; }
+
+.pipeline-nodes {
+  display: flex; align-items: center;
+  gap: 0; flex-wrap: nowrap;
+  padding-bottom: .5rem;
+}
+
+/* Node */
+.job-node {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: .6rem 1rem;
+  display: flex; align-items: center; gap: .5rem;
+  cursor: pointer; transition: all .18s;
+  white-space: nowrap; min-width: 155px;
+  user-select: none;
+}
+.job-node:hover { background: rgba(255,255,255,.04); border-color: var(--muted); }
+.job-node.active { border-color: var(--green) !important; box-shadow: 0 0 22px rgba(63,185,80,.22); }
+.job-node.is-complete { border-color: rgba(63,185,80,.35); }
+.job-node.is-running { border-color: rgba(210,153,34,.45); }
+
+/* Node icon */
+.jicon {
+  width: 22px; height: 22px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .7rem; flex-shrink: 0;
+}
+.jicon.complete { background: var(--green); color: var(--bg); font-weight: 700; }
+.jicon.running {
+  border: 2px solid var(--yellow);
+  position: relative;
+}
+.jicon.running::after {
+  content: ''; width: 8px; height: 8px;
+  background: var(--yellow); border-radius: 50%;
+  position: absolute; animation: pulse 1.4s ease-in-out infinite;
+}
+.jicon.pending { border: 2px solid var(--border); }
+
+.jname { font-size: .78rem; font-weight: 500; flex: 1; }
+.jdur { font-size: .68rem; color: var(--muted); }
+
+/* Connector */
+.connector { display: flex; align-items: center; padding: 0 2px; flex-shrink: 0; }
+.c-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--border); flex-shrink: 0; }
+.c-line { width: 30px; height: 2px; background: var(--border); }
+
+/* Details panel */
+.job-details {
+  display: none; margin-top: 1.2rem;
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 8px; overflow: hidden;
+}
+.job-details.open { display: block; animation: fadeIn .2s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+.jd-header {
+  background: var(--surface2);
+  padding: .65rem 1rem;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem;
+}
+.jd-title { font-weight: 600; font-size: .82rem; }
+
+.jd-body { padding: 1rem 1.2rem; }
+
+.log-step {
+  display: flex; align-items: center; gap: .5rem;
+  padding: .35rem 0; font-size: .78rem; color: var(--muted);
+  font-weight: 500; border-bottom: 1px solid rgba(48,54,61,.5);
+  margin-bottom: .4rem;
+}
+.step-ok { color: var(--green); }
+
+.log-line {
+  display: flex; gap: 1rem;
+  padding: .18rem 0; font-size: .76rem;
+}
+.log-n { color: var(--muted); min-width: 20px; text-align: right; flex-shrink: 0; }
+.log-t { color: rgba(125,133,144,.55); min-width: 72px; flex-shrink: 0; }
+.log-c { color: var(--text); }
+.log-c.dim { color: var(--muted); }
+.log-c.ok { color: var(--green); }
+.log-c.info { color: var(--blue); }
+
+/* ── SKILLS ── */
+.skills-wrap { display: grid; gap: 1.5rem; }
+.skill-cat-title {
+  font-size: .7rem; text-transform: uppercase; letter-spacing: .12em;
+  color: var(--muted); margin-bottom: .7rem;
+  padding-bottom: .35rem; border-bottom: 1px solid var(--border);
+}
+.skills-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+.skill-chip {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: .45rem .75rem;
+  display: flex; align-items: center; gap: .45rem;
+  font-size: .76rem; transition: all .18s; cursor: default;
+}
+.skill-chip:hover {
+  border-color: var(--muted); background: var(--surface2);
+  transform: translateY(-2px);
+}
+.skill-chip img { width: 16px; height: 16px; object-fit: contain; flex-shrink: 0; }
+
+/* ── PROJECTS ── */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+}
+.project-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 1.2rem;
+  transition: all .18s; display: flex; flex-direction: column; gap: .7rem;
+}
+.project-card:hover { border-color: var(--muted); transform: translateY(-2px); }
+
+.pc-header { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; }
+.pc-name { font-weight: 700; font-size: .88rem; color: var(--blue); }
+.pc-status {
+  font-size: .65rem; padding: .15rem .5rem;
+  border-radius: 20px; font-weight: 700; flex-shrink: 0;
+}
+.pc-status.deployed { background: rgba(63,185,80,.13); color: var(--green); border: 1px solid rgba(63,185,80,.3); }
+.pc-status.building { background: rgba(210,153,34,.13); color: var(--yellow); border: 1px solid rgba(210,153,34,.3); }
+
+.pc-desc { font-size: .78rem; color: var(--muted); line-height: 1.65; }
+.pc-stack { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: auto; }
+.pc-tag {
+  font-size: .67rem; background: var(--surface2); border: 1px solid var(--border);
+  padding: .12rem .45rem; border-radius: 4px; color: var(--muted);
+}
+
+/* ── CERTS ── */
+.certs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+.cert-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 1.2rem;
+  display: flex; gap: .9rem; align-items: flex-start;
+  transition: all .18s;
+}
+.cert-card:hover { border-color: var(--muted); transform: translateY(-2px); }
+.cert-ico { font-size: 1.6rem; flex-shrink: 0; margin-top: .1rem; }
+.cert-name { font-weight: 600; font-size: .85rem; }
+.cert-by { font-size: .7rem; color: var(--muted); margin-top: .15rem; }
+.cert-yr { font-size: .7rem; color: var(--green); font-weight: 700; margin-top: .1rem; }
+.cert-desc { font-size: .7rem; color: var(--muted); margin-top: .3rem; line-height: 1.5; }
+
+/* ── FOOTER ── */
+footer {
+  position: relative; z-index: 1;
+  border-top: 1px solid var(--border);
+  padding: 2rem; text-align: center;
+  color: var(--muted); font-size: .72rem;
+}
+.footer-links { display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 1rem; }
+.footer-links a { color: var(--muted); text-decoration: none; transition: color .2s; }
+.footer-links a:hover { color: var(--green); }
+
+/* ── REVEAL ── */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .5s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 640px) {
+  .nav-links { display: none; }
+  .run-meta { display: none; }
+  .t-name { font-size: 1.5rem; }
+  section { padding: 4rem 1.2rem; }
+  .projects-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="#hero" class="nav-logo">~/muthu_ruban<span>.sh</span></a>
+  <ul class="nav-links">
+    <li><a href="#experience">experience</a></li>
+    <li><a href="#education">education</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+  <a href="mailto:muthurubanthilagar@gmail.com" class="nav-cta">$ hire_me</a>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="terminal-window">
+    <div class="terminal-bar">
+      <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+      <span class="terminal-title">muthu@portfolio: ~</span>
+    </div>
+    <div class="terminal-body">
+      <div><span class="t-prompt">muthu@portfolio</span><span class="t-dim">:~$</span> <span class="t-cmd">whoami</span></div>
+      <div style="margin:.5rem 0 .8rem;">
+        <span class="t-name">Muthu Ruban Thilagar</span>
+        <span style="color:var(--muted);font-size:.8rem;">Cloud &amp; Software Engineer · MSc Cybersecurity</span>
+      </div>
+      <div><span class="t-prompt">muthu@portfolio</span><span class="t-dim">:~$</span> <span class="t-cmd">cat summary.txt</span></div>
+      <div style="margin:.5rem 0 .8rem;color:var(--muted);font-size:.8rem;line-height:1.9;">
+        2+ years in Azure · AWS · Oracle enterprise platforms<br>
+        CI/CD · Infrastructure as Code · Cloud Security<br>
+        Currently @ University of Surrey — MSc Cybersecurity 2025–26<br>
+        Based in Guildford, UK ·
+        <a href="https://linkedin.com/in/muthu-ruban-t" target="_blank" class="t-link">linkedin</a> ·
+        <a href="https://github.com/muthuruban" target="_blank" class="t-link">github</a>
+      </div>
+      <div><span class="t-prompt">muthu@portfolio</span><span class="t-dim">:~$</span> <span class="cursor"></span></div>
+    </div>
+  </div>
+  <div class="hero-ctas">
+    <a href="#experience" class="btn btn-primary">▶ view_experience()</a>
+    <a href="https://linkedin.com/in/muthu-ruban-t" target="_blank" class="btn btn-ghost">↗ linkedin</a>
+    <a href="https://github.com/muthuruban" target="_blank" class="btn btn-ghost">⌥ github</a>
+    <a href="mailto:muthurubanthilagar@gmail.com" class="btn btn-ghost">✉ email</a>
+  </div>
+</section>
+
+<!-- ── EXPERIENCE ── -->
+<section id="experience">
+  <div class="section-head reveal">
+    <div class="section-tag">// professional experience</div>
+    <div class="section-title">Career Pipeline</div>
+  </div>
+
+  <!-- Workflow: Fusion Practices -->
+  <div class="pipeline-run reveal">
+    <div class="run-header">
+      <div class="run-trigger">
+        Triggered on: Mar 2024 · career-path.yml
+        <strong>
+          <span class="pill-sha">Mar 2024 → Sep 2025</span>
+          <span class="pill-branch">main</span>
+        </strong>
+      </div>
+      <div class="run-meta">
+        <div class="meta-item">
+          <label>Status</label>
+          <div class="val status-badge" style="color:var(--green);">
+            <div class="s-dot complete"></div> Completed
+          </div>
+        </div>
+        <div class="meta-item"><label>Duration</label><div class="val">18 months</div></div>
+        <div class="meta-item"><label>Location</label><div class="val">Chennai, India</div></div>
+      </div>
+    </div>
+    <div class="pipeline-graph-wrap">
+      <div class="wf-name">fusion-practices.yml</div>
+      <div class="wf-trigger">on: career_start · Cloud Technical Consultant</div>
+      <div class="pipeline-nodes">
+        <div class="job-node is-complete" onclick="toggleJob('fp-icl', this)">
+          <div class="jicon complete">✓</div>
+          <span class="jname">imperial_college</span>
+          <span class="jdur">~12mo</span>
+        </div>
+        <div class="connector"><div class="c-dot"></div><div class="c-line"></div><div class="c-dot"></div></div>
+        <div class="job-node is-complete" onclick="toggleJob('fp-icr', this)">
+          <div class="jicon complete">✓</div>
+          <span class="jname">cancer_research</span>
+          <span class="jdur">~6mo</span>
+        </div>
+        <div class="connector"><div class="c-dot"></div><div class="c-line"></div><div class="c-dot"></div></div>
+        <div class="job-node is-complete" onclick="toggleJob('fp-done', this)">
+          <div class="jicon complete">✓</div>
+          <span class="jname">deployment_success</span>
+          <span class="jdur">Sep 2025</span>
+        </div>
+      </div>
+
+      <div class="job-details" id="job-fp-icl">
+        <div class="jd-header">
+          <span class="jd-title">⚙ imperial_college · Azure Integration &amp; DevOps Developer</span>
+          <span class="status-badge" style="color:var(--green);font-size:.75rem;">
+            <div class="s-dot complete"></div> Success
+          </span>
+        </div>
+        <div class="jd-body">
+          <div class="log-step"><span class="step-ok">✓</span> CI/CD Automation</div>
+          <div class="log-line"><span class="log-n">1</span><span class="log-t">00:00:01.2</span><span class="log-c ok">✓ Automated GitHub Actions CI/CD pipelines for Azure Data Factory using GitHub Secrets</span></div>
+          <div class="log-line"><span class="log-n">2</span><span class="log-t">00:00:02.1</span><span class="log-c info">  → Reduced deployment time by 40%</span></div>
+          <div class="log-step" style="margin-top:.6rem;"><span class="step-ok">✓</span> Infrastructure as Code</div>
+          <div class="log-line"><span class="log-n">3</span><span class="log-t">00:00:03.5</span><span class="log-c ok">✓ Designed and implemented Terraform-based infrastructure automation</span></div>
+          <div class="log-line"><span class="log-n">4</span><span class="log-t">00:00:04.1</span><span class="log-c dim">  Supports scalable and reliable Azure cloud environments</span></div>
+          <div class="log-step" style="margin-top:.6rem;"><span class="step-ok">✓</span> Integration Middleware</div>
+          <div class="log-line"><span class="log-n">5</span><span class="log-t">00:00:05.3</span><span class="log-c ok">✓ Built Azure Data Factory pipelines as middleware integrating Azure with third-party apps</span></div>
+          <div class="log-line"><span class="log-n">6</span><span class="log-t">00:00:06.0</span><span class="log-c dim">  Reduced manual processing, improved system interoperability</span></div>
+        </div>
+      </div>
+
+      <div class="job-details" id="job-fp-icr">
+        <div class="jd-header">
+          <span class="jd-title">⚙ cancer_research · Lead Azure Infrastructure &amp; DevOps Engineer</span>
+          <span class="status-badge" style="color:var(--green);font-size:.75rem;">
+            <div class="s-dot complete"></div> Success
+          </span>
+        </div>
+        <div class="jd-body">
+          <div class="log-step"><span class="step-ok">✓</span> Infrastructure Delivery</div>
+          <div class="log-line"><span class="log-n">1</span><span class="log-t">00:00:01.1</span><span class="log-c ok">✓ Led Azure infrastructure delivery — IaC, deployment automation, secure cloud config</span></div>
+          <div class="log-step" style="margin-top:.6rem;"><span class="step-ok">✓</span> ARM Templates</div>
+          <div class="log-line"><span class="log-n">2</span><span class="log-t">00:00:02.4</span><span class="log-c ok">✓ Developed ARM templates for repeatable, scalable infrastructure deployment</span></div>
+          <div class="log-line"><span class="log-n">3</span><span class="log-t">00:00:03.0</span><span class="log-c info">  → Reduced environment setup time by 50%</span></div>
+          <div class="log-step" style="margin-top:.6rem;"><span class="step-ok">✓</span> Pipeline &amp; Security</div>
+          <div class="log-line"><span class="log-n">4</span><span class="log-t">00:00:04.2</span><span class="log-c ok">✓ Managed Azure DevOps pipelines with approvals, checks, and library groups</span></div>
+          <div class="log-line"><span class="log-n">5</span><span class="log-t">00:00:05.0</span><span class="log-c ok">✓ Designed VNets and subnet structures for enterprise network segmentation</span></div>
+          <div class="log-line"><span class="log-n">6</span><span class="log-t">00:00:06.1</span><span class="log-c ok">✓ Built ADF workflows integrating Azure, Oracle Fusion, and Unit4/Agresso</span></div>
+          <div class="log-line"><span class="log-n">7</span><span class="log-t">00:00:06.8</span><span class="log-c dim">  Applied IAM, network security, and infrastructure security best practices</span></div>
+        </div>
+      </div>
+
+      <div class="job-details" id="job-fp-done">
+        <div class="jd-header">
+          <span class="jd-title">✓ deployment_success · Role concluded Sep 2025</span>
+          <span class="status-badge" style="color:var(--green);font-size:.75rem;">
+            <div class="s-dot complete"></div> Success
+          </span>
+        </div>
+        <div class="jd-body">
+          <div class="log-line"><span class="log-n">1</span><span class="log-t">00:00:00.5</span><span class="log-c ok">✓ All client engagements delivered successfully</span></div>
+          <div class="log-line"><span class="log-n">2</span><span class="log-t">00:00:01.0</span><span class="log-c info">  Transitioning → MSc Cybersecurity + KalyTrex (part-time)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Workflow: KalyTrex -->
+  <div class="pipeline-run reveal">
+    <div class="run-header">
+      <div class="run-trigger">
+        Triggered on: Nov 2025 · current-role.yml
+        <strong>
+          <span class="pill-sha">Nov 2025 → Present</span>
+          <span class="pill-branch">HEAD</span>
+        </strong>
+      </div>
+      <div class="run-meta">
+        <div class="meta-item">
+          <label>Status</label>
+          <div class="val status-badge" style="color:var(--yellow);">
+            <div class="s-dot running"></div> In Progress
+          </div>
+        </div>
+        <div class="meta-item"><label>Duration</label><div class="val">~6mo+</div></div>
+        <div class="meta-item"><label>Location</label><div class="val">Guildford, UK</div></div>
+      </div>
+    </div>
+    <div class="pipeline-graph-wrap">
+      <div class="wf-name">kalytrex.yml</div>
+      <div class="wf-trigger">on: workflow_dispatch · Software Developer (Part-time)</div>
+      <div class="pipeline-nodes">
+        <div class="job-node is-complete" onclick="toggleJob('kt-init', this)">
+          <div class="jicon complete">✓</div>
+          <span class="jname">onboarding</span>
+          <span class="jdur">4s</span>
+        </div>
+        <div class="connector"><div class="c-dot"></div><div class="c-line"></div><div class="c-dot"></div></div>
+        <div class="job-node is-running" onclick="toggleJob('kt-dev', this)">
+          <div class="jicon running"></div>
+          <span class="jname">development</span>
+          <span class="jdur">∞</span>
+        </div>
+        <div class="connector"><div class="c-dot"></div><div class="c-line"></div><div class="c-dot"></div></div>
+        <div class="job-node" onclick="toggleJob('kt-next', this)">
+          <div class="jicon pending"></div>
+          <span class="jname">next_milestone</span>
+          <span class="jdur">—</span>
+        </div>
+      </div>
+
+      <div class="job-details" id="job-kt-init">
+        <div class="jd-header">
+          <span class="jd-title">✓ onboarding · KalyTrex · Guildford, Surrey</span>
+          <span class="status-badge" style="color:var(--green);font-size:.75rem;"><div class="s-dot complete"></div> Complete</span>
+        </div>
+        <div class="jd-body">
+          <div class="log-line"><span class="log-n">1</span><span class="log-t">00:00:00.1</span><span class="log-c ok">✓ Joined as Software Developer (Part-time) — Nov 2025</span></div>
+          <div class="log-line"><span class="log-n">2</span><span class="log-t">00:00:00.4</span><span class="log-c dim">  Focus: digital safety and user protection for interactive platforms</span></div>
+        </div>
+      </div>
+
+      <div class="job-details" id="job-kt-dev">
+        <div class="jd-header">
+          <span class="jd-title">⟳ development · Currently running</span>
+          <span class="status-badge" style="color:var(--yellow);font-size:.75rem;"><div class="s-dot running"></div> In Progress</span>
+        </div>
+        <div class="jd-body">
+          <div class="log-step"><span class="step-ok">✓</span> Safety Solutions</div>
+          <div class="log-line"><span class="log-n">1</span><span class="log-t">ongoing</span><span class="log-c ok">✓ Building digital safety &amp; user protection solutions for interactive platforms</span></div>
+          <div class="log-line"><span class="log-n">2</span><span class="log-t">ongoing</span><span class="log-c dim">  Policy-based control, safer UX, scalable product functionality</span></div>
+          <div class="log-step" style="margin-top:.6rem;"><span class="step-ok">✓</span> DevOps Pipelines</div>
+          <div class="log-line"><span class="log-n">3</span><span class="log-t">ongoing</span><span class="log-c ok">✓ Building and maintaining CI/CD pipelines for build, test, and deployment</span></div>
+          <div class="log-step" style="margin-top:.6rem;"><span class="step-ok">✓</span> Product Delivery</div>
+          <div class="log-line"><span class="log-n">4</span><span class="log-t">ongoing</span><span class="log-c info">  Aligning development priorities and coordinating delivery across the team</span></div>
+        </div>
+      </div>
+
+      <div class="job-details" id="job-kt-next">
+        <div class="jd-header">
+          <span class="jd-title">⭕ next_milestone · Queued</span>
+          <span class="status-badge" style="color:var(--muted);font-size:.75rem;"><div class="s-dot pending"></div> Waiting</span>
+        </div>
+        <div class="jd-body">
+          <div class="log-line"><span class="log-n">1</span><span class="log-t">—</span><span class="log-c dim">  Waiting for: development job to complete</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EDUCATION ── -->
+<section id="education">
+  <div class="section-head reveal">
+    <div class="section-tag">// education</div>
+    <div class="section-title">Learning Pipeline</div>
+  </div>
+
+  <div class="pipeline-run reveal">
+    <div class="run-header">
+      <div class="run-trigger">
+        Triggered on: Aug 2020 · academic-path.yml
+        <strong>
+          <span class="pill-sha">2020 → 2026</span>
+          <span class="pill-branch">education</span>
+        </strong>
+      </div>
+      <div class="run-meta">
+        <div class="meta-item">
+          <label>Status</label>
+          <div class="val status-badge" style="color:var(--yellow);">
+            <div class="s-dot running"></div> In Progress
+          </div>
+        </div>
+        <div class="meta-item"><label>Degrees</label><div class="val">2</div></div>
+        <div class="meta-item"><label>ETA</label><div class="val">2026</div></div>
+      </div>
+    </div>
+    <div class="pipeline-graph-wrap">
+      <div class="wf-name">academic-path.yml</div>
+      <div class="wf-trigger">on: enrollment · Computer Science → Cybersecurity</div>
+      <div class="pipeline-nodes">
+        <div class="job-node is-complete" onclick="toggleJob('edu-be', this)">
+          <div class="jicon complete">✓</div>
+          <span class="jname">bachelors_degree</span>
+          <span class="jdur">4yr</span>
+        </div>
+        <div class="connector"><div class="c-dot"></div><div class="c-line"></div><div class="c-dot"></div></div>
+        <div class="job-node is-running" onclick="toggleJob('edu-msc', this)">
+          <div class="jicon running"></div>
+          <span class="jname">masters_degree</span>
+          <span class="jdur">~1yr</span>
+        </div>
+        <div class="connector"><div class="c-dot"></div><div class="c-line"></div><div class="c-dot"></div></div>
+        <div class="job-node" onclick="toggleJob('edu-grad', this)">
+          <div class="jicon pending"></div>
+          <span class="jname">graduation</span>
+          <span class="jdur">2026</span>
+        </div>
+      </div>
+
+      <div class="job-details" id="job-edu-be">
+        <div class="jd-header">
+          <span class="jd-title">✓ bachelors_degree · B.E. Computer Science &amp; Engineering</span>
+          <span class="status-badge" style="color:var(--green);font-size:.75rem;"><div class="s-dot complete"></div> Graduated 2024</span>
+        </div>
+        <div class="jd-body">
+          <div class="log-line"><span class="log-n">1</span><span class="log-t">2020</span><span class="log-c info">  Enrolled: Velammal Institute of Technology, Tamil Nadu, India</span></div>
+          <div class="log-line"><span class="log-n">2</span><span class="log-t">core</span><span class="log-c ok">✓ Data Structures &amp; Algorithms</span></div>
+          <div class="log-line"><span class="log-n">3</span><span class="log-t">core</span><span class="log-c ok">✓ Software Development Fundamentals</span></div>
+          <div class="log-line"><span class="log-n">4</span><span class="log-t">core</span><span class="log-c ok">✓ Problem Solving &amp; Core Computer Science</span></div>
+          <div class="log-line"><span class="log-n">5</span><span class="log-t">2024</span><span class="log-c ok">✓ Degree conferred — B.E. Computer Science &amp; Engineering</span></div>
+        </div>
+      </div>
+
+      <div class="job-details" id="job-edu-msc">
+        <div class="jd-header">
+          <span class="jd-title">⟳ masters_degree · MSc Cybersecurity · University of Surrey</span>
+          <span class="status-badge" style="color:var(--yellow);font-size:.75rem;"><div class="s-dot running"></div> 2025–2026</span>
+        </div>
+        <div class="jd-body">
+          <div class="log-line"><span class="log-n">1</span><span class="log-t">2025</span><span class="log-c info">  Enrolled: University of Surrey, Guildford, UK</span></div>
+          <div class="log-line"><span class="log-n">2</span><span class="log-t">module</span><span class="log-c ok">✓ Cloud Security</span></div>
+          <div class="log-line"><span class="log-n">3</span><span class="log-t">module</span><span class="log-c ok">✓ Secure Systems Design</span></div>
+          <div class="log-line"><span class="log-n">4</span><span class="log-t">module</span><span class="log-c ok">✓ Network Security</span></div>
+          <div class="log-line"><span class="log-n">5</span><span class="log-t">module</span><span class="log-c ok">✓ Risk Management &amp; Applied Cybersecurity</span></div>
+          <div class="log-line"><span class="log-n">6</span><span class="log-t">diss</span><span class="log-c info">  Dissertation: Privacy Gateway for LLM Applications (PII-aware prompt mediation)</span></div>
+        </div>
+      </div>
+
+      <div class="job-details" id="job-edu-grad">
+        <div class="jd-header">
+          <span class="jd-title">⭕ graduation · MSc Cybersecurity Degree</span>
+          <span class="status-badge" style="color:var(--muted);font-size:.75rem;"><div class="s-dot pending"></div> Scheduled 2026</span>
+        </div>
+        <div class="jd-body">
+          <div class="log-line"><span class="log-n">1</span><span class="log-t">—</span><span class="log-c dim">  Waiting for: masters_degree to complete</span></div>
+          <div class="log-line"><span class="log-n">2</span><span class="log-t">—</span><span class="log-c dim">  Expected graduation: 2026</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS ── -->
+<section id="skills">
+  <div class="section-head reveal">
+    <div class="section-tag">// skills &amp; tools</div>
+    <div class="section-title">Tech Stack</div>
+  </div>
+  <div class="skills-wrap reveal">
+
+    <div>
+      <div class="skill-cat-title">☁ Cloud Platforms</div>
+      <div class="skills-row">
+        <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" alt="">Microsoft Azure</div>
+        <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg" alt="" style="filter:invert(.85)">AWS</div>
+        <div class="skill-chip"><img src="https://cdn.simpleicons.org/oracle/F80000" alt="">Oracle Cloud</div>
+        <div class="skill-chip"><img src="https://cdn.simpleicons.org/databricks/FF3621" alt="">Databricks</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="skill-cat-title">⚙ DevOps &amp; Infrastructure</div>
+      <div class="skills-row">
+        <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/terraform/terraform-original.svg" alt="">Terraform</div>
+        <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="">Docker</div>
+        <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg" alt="">Kubernetes</div>
+        <div class="skill-chip"><img src="https://cdn.simpleicons.org/githubactions/2088FF" alt="">GitHub Actions</div>
+        <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/gitlab/gitlab-original.svg" alt="">GitLab CI</div>
+        <div class="skill-chip"><img src="https://cdn.simpleicons.org/azuredevops/0078D7" alt="">Azure DevOps</div>
+        <div class="skill-chip"><img src="https://cdn.simpleicons.org/cloudformation/FF4F8B" alt="">CloudFormation</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="skill-cat-title">💻 Programming Languages</div>
+      <div class="skills-row">
+        <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="">Python</div>
+        <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="">Java</div>
+        <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="">JavaScript</div>
+        <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" alt="">C</div>
+        <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bash/bash-original.svg" alt="">Bash</div>
+        <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="">HTML</div>
+        <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="">CSS</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="skill-cat-title">🔧 Frameworks &amp; Integration</div>
+      <div class="skills-row">
+        <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg" alt="">FastAPI</div>
+        <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg" alt="" style="filter:invert(.85)">Django</div>
+        <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" alt="">Spring Boot</div>
+        <div class="skill-chip"><img src="https://cdn.simpleicons.org/oracle/F80000" alt="">Oracle Integration Cloud</div>
+        <div class="skill-chip"><img src="https://cdn.simpleicons.org/oracle/F80000" alt="">Oracle Fusion APIs</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="skill-cat-title">🗄 Databases &amp; Storage</div>
+      <div class="skills-row">
+        <div class="skill-chip"><img src="https://cdn.simpleicons.org/oracle/F80000" alt="">Oracle SQL</div>
+        <div class="skill-chip"><img src="https://cdn.simpleicons.org/amazons3/569A31" alt="">AWS S3</div>
+        <div class="skill-chip"><img src="https://cdn.simpleicons.org/awslambda/FF9900" alt="">AWS Lambda</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="skill-cat-title">🔑 Security</div>
+      <div class="skills-row">
+        <div class="skill-chip">🛡 IAM &amp; Access Control</div>
+        <div class="skill-chip">🔐 Network Security</div>
+        <div class="skill-chip">☁ Cloud Security</div>
+        <div class="skill-chip">🔒 Secure Configuration</div>
+        <div class="skill-chip">🔍 Vulnerability Assessment</div>
+        <div class="skill-chip">🎯 Ethical Hacking</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="skill-cat-title">🛠 Tools &amp; Workflow</div>
+      <div class="skills-row">
+        <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="">Git</div>
+        <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="" style="filter:invert(.85)">GitHub</div>
+        <div class="skill-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jira/jira-original.svg" alt="">Jira</div>
+        <div class="skill-chip">🔄 Agile / Scrum</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── PROJECTS ── -->
+<section id="projects">
+  <div class="section-head reveal">
+    <div class="section-tag">// projects</div>
+    <div class="section-title">Active Repositories</div>
+  </div>
+  <div class="projects-grid reveal">
+
+    <div class="project-card">
+      <div class="pc-header">
+        <span class="pc-name">🛡 SafePlay SDK</span>
+        <span class="pc-status building">Building</span>
+      </div>
+      <div class="pc-desc">
+        Child safety &amp; parental monitoring platform for online gaming. Includes age verification, behavior monitoring, and parental dashboards. Currently building the SafePlay Monitoring App — future scope includes AI-driven recommendations and school partnerships.
+      </div>
+      <div class="pc-stack">
+        <span class="pc-tag">Python</span>
+        <span class="pc-tag">FastAPI</span>
+        <span class="pc-tag">React</span>
+        <span class="pc-tag">Child Safety</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="pc-header">
+        <span class="pc-name">🔐 FPL VPN</span>
+        <span class="pc-status deployed">Deployed</span>
+      </div>
+      <div class="pc-desc">
+        Cost-effective in-house VPN built for Fusion Practices. Conducted vulnerability scans, cleared endpoint flaws, improved audit compliance readiness. PyQt5 GUI with usage reporting and monitoring capabilities.
+      </div>
+      <div class="pc-stack">
+        <span class="pc-tag">Python</span>
+        <span class="pc-tag">PyQt5</span>
+        <span class="pc-tag">VPN</span>
+        <span class="pc-tag">Security</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="pc-header">
+        <span class="pc-name">🤖 Nova AI</span>
+        <span class="pc-status building">Building</span>
+      </div>
+      <div class="pc-desc">
+        Privacy-first, self-hosted AI assistant platform. Task orchestration for scheduling and multi-step execution. Context management layer, API connectors (email, calendar, notes), and security-by-design controls for compliant deployment.
+      </div>
+      <div class="pc-stack">
+        <span class="pc-tag">Python</span>
+        <span class="pc-tag">FastAPI</span>
+        <span class="pc-tag">LLM</span>
+        <span class="pc-tag">Privacy</span>
+        <span class="pc-tag">Self-hosted</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── CERTS ── -->
+<section style="padding-top:0;">
+  <div class="section-head reveal">
+    <div class="section-tag">// certifications</div>
+    <div class="section-title">Credentials</div>
+  </div>
+  <div class="certs-grid reveal">
+    <div class="cert-card">
+      <div class="cert-ico">🏛</div>
+      <div>
+        <div class="cert-name">Architectural Thinking for Security</div>
+        <div class="cert-by">IBM Digital Credential</div>
+        <div class="cert-yr">2026</div>
+        <div class="cert-desc">Security architecture · Secure system design · Risk-aware decision making · Security-by-design principles</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-ico">🎯</div>
+      <div>
+        <div class="cert-name">Ethical Hacking Essentials</div>
+        <div class="cert-by">EC-Council</div>
+        <div class="cert-yr">2024</div>
+        <div class="cert-desc">Ethical hacking fundamentals · Vulnerability assessment · Threat awareness · Security testing concepts</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="section-head reveal">
+    <div class="section-tag">// contact</div>
+    <div class="section-title">Let's Connect</div>
+  </div>
+  <div class="terminal-window reveal" style="max-width:520px;">
+    <div class="terminal-bar">
+      <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+      <span class="terminal-title">contact.sh</span>
+    </div>
+    <div class="terminal-body">
+      <div><span class="t-prompt">muthu@portfolio</span><span class="t-dim">:~$</span> <span class="t-cmd">cat contact.json</span></div>
+      <div style="margin-top:.8rem;font-size:.8rem;color:var(--muted);line-height:2.1;">
+        {<br>
+        &nbsp;&nbsp;<span style="color:var(--blue);">"email"</span>: <span style="color:var(--green);">"<a href="mailto:muthurubanthilagar@gmail.com" style="color:var(--green);text-decoration:none;">muthurubanthilagar@gmail.com</a>"</span>,<br>
+        &nbsp;&nbsp;<span style="color:var(--blue);">"location"</span>: <span style="color:var(--green);">"Guildford, UK"</span>,<br>
+        &nbsp;&nbsp;<span style="color:var(--blue);">"linkedin"</span>: <span style="color:var(--green);">"<a href="https://linkedin.com/in/muthu-ruban-t" target="_blank" style="color:var(--green);text-decoration:none;">linkedin.com/in/muthu-ruban-t</a>"</span>,<br>
+        &nbsp;&nbsp;<span style="color:var(--blue);">"github"</span>: <span style="color:var(--green);">"<a href="https://github.com/muthuruban" target="_blank" style="color:var(--green);text-decoration:none;">github.com/muthuruban</a>"</span><br>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-links">
+    <a href="https://linkedin.com/in/muthu-ruban-t" target="_blank">LinkedIn</a>
+    <a href="https://github.com/muthuruban" target="_blank">GitHub</a>
+    <a href="mailto:muthurubanthilagar@gmail.com">Email</a>
+  </div>
+  <div>© 2026 Muthu Ruban Thilagar &nbsp;·&nbsp; Built with <span style="color:var(--red);">♥</span> and <span style="color:var(--green);">terminal energy</span></div>
+</footer>
+
+<script>
+// ── Pipeline toggle ──
+function toggleJob(id, elem) {
+  const panel = document.getElementById('job-' + id);
+  const isOpen = panel.classList.contains('open');
+
+  // Close all panels in the same pipeline container
+  const container = elem.closest('.pipeline-graph-wrap');
+  container.querySelectorAll('.job-details').forEach(p => p.classList.remove('open'));
+  container.querySelectorAll('.job-node').forEach(n => n.classList.remove('active'));
+
+  if (!isOpen) {
+    panel.classList.add('open');
+    elem.classList.add('active');
+    // Smooth scroll into view
+    setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+  }
+}
+
+// ── Scroll reveal ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.style.transitionDelay = (i % 4) * 0.08 + 's';
+  observer.observe(el);
+});
+
+// ── Active nav link on scroll ──
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(a => a.style.color = '');
+      const active = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+      if (active) active.style.color = 'var(--green)';
+    }
+  });
+}, { threshold: 0.5 });
+
+sections.forEach(s => sectionObserver.observe(s));
+</script>
+
+</body>
+</html>

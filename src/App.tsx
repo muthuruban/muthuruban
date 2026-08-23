@@ -1,3 +1,4 @@
+import { ArtifactDownloads } from "./components/ArtifactDownloads";
 import { Certifications } from "./components/Certifications";
 import { Contact } from "./components/Contact";
 import { ExperienceEvidence } from "./components/ExperienceEvidence";
@@ -15,6 +16,7 @@ function App() {
       <Navbar />
       <main>
         <Hero />
+        <ArtifactDownloads />
         <MissionControl />
         <PipelineFlow />
         <ExperienceEvidence />

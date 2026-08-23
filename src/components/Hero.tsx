@@ -7,8 +7,6 @@ const buttonBase =
   "focus-ring inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-bold transition";
 
 export function Hero() {
-  const resumeHref = `${import.meta.env.BASE_URL}${portfolio.resumeFile}`;
-
   const actions = [
     {
       label: "Contact",
@@ -34,11 +32,10 @@ export function Hero() {
       className: "border border-white/10 bg-white/5 text-textStrong hover:border-softCyan/60 hover:bg-softCyan/10",
     },
     {
-      label: "Download CV",
-      href: resumeHref,
+      label: "Resume",
+      href: "#artifacts",
       icon: Download,
-      ariaLabel: `Download ${portfolio.owner} CV`,
-      download: true,
+      ariaLabel: "View current resume",
       className: "border border-neonBlue/50 bg-neonBlue/10 text-softCyan hover:bg-neonBlue/18",
     },
   ];
@@ -71,7 +68,6 @@ export function Hero() {
                   aria-label={action.ariaLabel}
                   target={action.external ? "_blank" : undefined}
                   rel={action.external ? "noreferrer" : undefined}
-                  download={action.download ? true : undefined}
                 >
                   <Icon className="h-4 w-4" aria-hidden="true" />
                   {action.label}

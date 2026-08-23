@@ -1,62 +1,29 @@
 # Muthu Ruban Thilagar
 
-Cloud & Software Engineer focused on secure automation, scalable cloud infrastructure, DevOps delivery, and cybersecurity-aware platforms.
+Cloud Engineer focused on Azure, infrastructure automation, DevOps delivery and cloud security.
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-muthu--ruban--t-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/muthu-ruban-t)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-muthu--ruban-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/muthu-ruban/)
 [![GitHub](https://img.shields.io/badge/GitHub-muthuruban-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/muthuruban)
 [![Email](https://img.shields.io/badge/Email-contact-3FB950?style=for-the-badge&logo=gmail&logoColor=white)](mailto:muthurubanthilagar@gmail.com)
 
 ## About
 
-I build secure cloud automation, scalable infrastructure, and developer-grade platforms.
+I build and automate secure Azure cloud infrastructure.
 
-I am a Cloud & Software Engineer with hands-on experience across Azure, DevOps, Infrastructure as Code, API integration, and cybersecurity-focused delivery. My work sits at the point where reliable cloud infrastructure, automated delivery, and security-aware engineering meet.
+I have 1.5+ years of professional experience across Azure, DevOps, Infrastructure as Code, enterprise integration and secure cloud delivery. My enterprise consulting work includes Azure delivery for Imperial College London and the Institute of Cancer Research through Fusion Practices.
 
-Currently based in Guildford, UK, I am pursuing an MSc Cybersecurity at the University of Surrey while working as a Software Developer at KalyTrex.
+I am completing an MSc in Cyber Security at the University of Surrey by 15 September 2026, with a focus on cloud security, secure systems, network security, risk management and applied cybersecurity.
 
-## Mission Control
+## Current Profile
 
 | Signal | Details |
 | --- | --- |
-| Experience | 2+ years combined professional experience |
-| Current study | MSc Cybersecurity, University of Surrey, 2025-2026 |
-| Engineering base | B.E. Computer Science and Engineering, Velammal Institute of Technology, 2020-2024 |
-| Delivery impact | Reduced Azure Data Factory deployment time by 40% |
-| Infrastructure impact | Reduced infrastructure setup time by 50% |
-| Focus areas | Azure, DevOps, IaC, cloud security, API integration, secure configuration |
-
-## Career Pipeline
-
-```text
-build_foundation
-  -> B.E. Computer Science and Engineering
-  -> Velammal Institute of Technology
-
-cloud_delivery
-  -> Cloud Technical Consultant, Fusion Practices
-  -> Mar 2024 - Sep 2025
-
-azure_devops
-  -> Imperial College London client delivery
-  -> GitHub Actions CI/CD for Azure Data Factory
-  -> 40% faster ADF deployment
-
-infrastructure_security
-  -> Institute of Cancer Research client delivery
-  -> ARM Templates, Azure DevOps approvals, VNets, subnets
-  -> 50% faster infrastructure setup
-
-cybersecurity_msc
-  -> MSc Cybersecurity, University of Surrey
-  -> 2025 - 2026
-
-product_engineering
-  -> Software Developer, KalyTrex
-  -> Nov 2025 - Present
-
-next_release
-  -> Cloud Security / DevSecOps / Platform Engineering role
-```
+| Professional experience | 1.5+ years |
+| Azure delivery impact | 60% faster Azure Data Factory deployment through CI/CD automation |
+| Infrastructure impact | 50% faster setup through repeatable Infrastructure as Code |
+| MSc | Cyber Security, University of Surrey, completing September 2026 |
+| SafePlay | Student Enterprise Ignite 2026 winner, £700 development funding |
+| Focus areas | Azure, DevOps, IaC, platform engineering, cloud security |
 
 ## Professional Experience
 
@@ -65,101 +32,56 @@ next_release
 **Cloud Technical Consultant**  
 Mar 2024 - Sep 2025
 
-- Delivered Azure cloud infrastructure, DevOps automation, and enterprise integration workflows.
-- Developed Terraform-based infrastructure automation for scalable cloud environments.
-- Built Azure Data Factory workflows integrating Azure services, Oracle Fusion, and Unit4/Agresso.
-- Applied secure cloud configuration across IAM, network security, VNets, subnets, and deployment controls.
+- Delivered Azure cloud infrastructure, DevOps automation and enterprise integration workflows.
+- Designed Terraform-based infrastructure automation for scalable Azure environments.
+- Developed Azure Data Factory workflows integrating Azure services with third-party applications.
+- Applied secure cloud configuration across identity, networking and deployment controls.
 
 ### Imperial College London
 
-**Azure Integration & DevOps Developer, client engagement**
+**Azure Developer, Fusion Practices client engagement**
 
-- Automated GitHub Actions CI/CD pipelines for Azure Data Factory.
-- Used GitHub Secrets to protect deployment credentials and environment configuration.
-- Reduced Azure Data Factory deployment time by 40%.
-- Improved integration delivery through repeatable deployment workflows.
+- Automated GitHub Actions CI/CD pipelines for Azure Data Factory using GitHub Secrets.
+- Designed Terraform-based infrastructure automation.
+- Reduced Azure Data Factory deployment time by 60%.
+- Developed ADF middleware workflows for Azure and third-party application integration.
 
 ### Institute of Cancer Research
 
-**Lead Azure Infrastructure & DevOps Engineer, client engagement**
+**Azure Infrastructure Engineer, Fusion Practices client engagement**
 
-- Led Azure infrastructure delivery using ARM Templates and Azure DevOps.
-- Implemented approvals, checks, library groups, VNets, subnets, and secure release controls.
+- Contributed to Azure infrastructure delivery using ARM Templates and Azure DevOps.
+- Managed approvals, checks and library groups for controlled releases.
+- Designed VNet and subnet structures for secure service connectivity and segmentation.
 - Reduced infrastructure setup time by 50%.
-- Built ADF workflows integrating Azure services, Oracle Fusion, and Unit4/Agresso.
-
-### KalyTrex
-
-**Software Developer**  
-Nov 2025 - Present
-
-- Building digital safety and user protection solutions for interactive platforms.
-- Supporting CI/CD delivery workflows across build, test, and deployment.
-- Contributing to product functionality, safer UX, and delivery coordination.
-
-## Technical Capabilities
-
-### Cloud Platforms
-
-`Azure` `AWS` `Oracle Cloud`
-
-### Azure Engineering
-
-`Azure Data Factory` `Azure Functions` `Event Hubs` `VNets` `Subnets`
-
-### Infrastructure as Code
-
-`Terraform` `ARM Templates` `CloudFormation`
-
-### DevOps
-
-`GitHub Actions` `GitLab CI` `Azure DevOps` `Docker` `Kubernetes` `CI/CD`
-
-### Programming
-
-`Python` `Java` `C` `JavaScript` `Bash` `YAML` `HTML` `CSS`
-
-### Frameworks
-
-`FastAPI` `Django` `Spring Boot`
-
-### Integration & Databases
-
-`REST APIs` `Oracle Integration Cloud` `Oracle Fusion APIs` `Oracle VBCS` `Oracle SQL` `BI Publisher`
-
-### Security
-
-`IAM` `VPN` `Network Security` `Secure Configuration` `Cloud Security` `Infrastructure Security`
-
-### Tools
-
-`Git` `Jira` `Agile` `Automation`
 
 ## Selected Projects
 
-### SafePlay SDK
+### SafePlay
 
-**Status:** Building  
-**Problem:** Online gaming platforms need stronger child-safety controls without making developer adoption heavy.  
-**Solution:** SDK and monitoring app concept with age verification, behavior monitoring, parental dashboards, and policy-based safety signals.  
-**Stack:** Python, FastAPI, React, APIs, safety tooling  
-**Outcome:** Creates a developer-friendly route toward safer gaming experiences and future AI-driven safety recommendations.
+A child online safety platform for digital gaming that aims to make age and guardian safety requirements easier to apply consistently across supported games. Winner of the University of Surrey Student Enterprise Ignite 2026 programme, securing £700 in funding to support development.
+
+### LLM Security Gateway
+
+MSc research exploring a privacy and security gateway for governing how LLM applications access tools, data and external services, with a focus on least privilege and access governance.
 
 ### FPL VPN
 
-**Status:** Deployed  
-**Problem:** The team needed a cost-effective in-house VPN with clearer visibility into usage and endpoint readiness.  
-**Solution:** Built a PyQt5 GUI, user monitoring, reporting, and vulnerability remediation flow for internal VPN operations.  
-**Stack:** Python, PyQt5, VPN, security, reporting  
-**Outcome:** Improved audit compliance readiness and reduced reliance on external tooling for routine VPN operations.
+Built a cost-effective in-house VPN application for Fusion Practices with a PyQt5 interface, reporting, monitoring and vulnerability remediation workflows, reducing third-party dependency and improving audit readiness.
 
 ### Nova AI
 
-**Status:** Prototype  
-**Problem:** AI assistants often lack privacy-first deployment controls and reliable task orchestration for personal workflows.  
-**Solution:** Self-hosted assistant platform with task orchestration, API connectors, context management, and security-by-design controls.  
-**Stack:** Python, FastAPI, LLM, self-hosted architecture, privacy controls  
-**Outcome:** Frames AI automation as a controlled, inspectable platform rather than a black-box assistant.
+A privacy-first self-hosted AI assistant concept focused on user-controlled data, task orchestration, API connectors and security-by-design.
+
+## Technical Capabilities
+
+**Cloud:** Azure, AWS, Oracle Cloud  
+**Azure:** Azure Data Factory, Azure Functions, Event Hubs, VNets, Subnets  
+**Infrastructure as Code:** Terraform, ARM Templates, CloudFormation  
+**DevOps:** GitHub Actions, GitLab CI, Azure DevOps, Docker, Kubernetes, CI/CD  
+**Programming:** Python, Java, C, JavaScript, Bash, YAML, HTML, CSS  
+**Integration:** REST APIs, Oracle Integration Cloud, Oracle Fusion APIs, Oracle VBCS, Oracle SQL, BI Publisher  
+**Security:** IAM, VPN, Network Security, Secure Configuration, Cloud Security, Infrastructure Security
 
 ## Certifications
 
@@ -168,66 +90,24 @@ Nov 2025 - Present
 
 ## Contact
 
-- Location: Guildford, UK
-- Email: [muthurubanthilagar@gmail.com](mailto:muthurubanthilagar@gmail.com)
-- LinkedIn: [linkedin.com/in/muthu-ruban-t](https://linkedin.com/in/muthu-ruban-t)
-- GitHub: [github.com/muthuruban](https://github.com/muthuruban)
+- Guildford, UK
+- [muthurubanthilagar@gmail.com](mailto:muthurubanthilagar@gmail.com)
+- [linkedin.com/in/muthu-ruban](https://linkedin.com/in/muthu-ruban/)
+- [github.com/muthuruban](https://github.com/muthuruban)
 
-## Portfolio Website
+## Portfolio Development
 
-This repository also contains my React portfolio website, rebuilt from the original static HTML concept into a component-based Vite application.
-
-**Stack:** React, TypeScript, Vite, Tailwind CSS, Framer Motion, Lucide React, Devicon, Simple Icons.
-
-### Local Development
+The portfolio is built with React, TypeScript, Vite, Tailwind CSS, Framer Motion and Lucide React.
 
 ```bash
 npm install
 npm run dev
 ```
 
-### Production Build
-
-```bash
-npm run build
-npm run preview
-```
-
-### GitHub Pages Build
-
-For a project page deployed at `https://muthuruban.github.io/muthuruban/`:
+For GitHub Pages:
 
 ```bash
 npm run build:pages
 ```
 
-PowerShell override:
-
-```powershell
-$env:VITE_BASE_PATH="/muthuruban/"; npm run build
-```
-
-### GitHub Pages Deployment
-
-This repository includes a GitHub Actions workflow at `.github/workflows/deploy-pages.yml`.
-
-1. Push changes to `main`.
-2. Go to `Settings > Pages` in GitHub.
-3. Set `Source` to `GitHub Actions`.
-4. Wait for the `Deploy Portfolio to GitHub Pages` workflow to finish.
-
-Pull requests to `main` run the build for validation but do not deploy.
-
-## Content Source
-
-All website content is centralized in:
-
-```text
-src/data/portfolio.ts
-```
-
-Add the latest CV manually at:
-
-```text
-public/muthuruban_resume.pdf
-```
+Website content is centralised in `src/data/portfolio.ts` and the current resume is stored in `public/muthuruban_resume.pdf`.

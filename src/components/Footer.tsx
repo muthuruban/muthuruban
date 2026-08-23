@@ -31,7 +31,7 @@ export function Footer() {
         </a>
       </div>
       <p>
-        © 2026 {portfolio.owner}. Built as a React mission-control portfolio.
+        &copy; 2026 {portfolio.owner}. Built as a React mission-control portfolio.
       </p>
     </footer>
   );

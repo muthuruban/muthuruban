@@ -64,10 +64,18 @@ export type Certification = {
   summary: string;
 };
 
+export type ArtifactDownload = {
+  name: string;
+  fileName: string;
+  size: string;
+  digest: string;
+  description: string;
+};
+
 export const portfolio = {
   owner: "Muthu Ruban Thilagar",
   logo: "~/muthu_ruban",
-  role: "Cloud & Software Engineer",
+  role: "Cloud Engineer | Azure, DevOps & Security",
   navItems: [
     { label: "Experience", href: "#experience" },
     { label: "Skills", href: "#skills" },
@@ -83,33 +91,33 @@ export const portfolio = {
     },
     mission: {
       kicker: "Mission Control",
-      title: "Cloud automation with measurable delivery impact.",
+      title: "Azure cloud engineering with measurable delivery impact.",
       copy:
-        "Azure, DevOps, infrastructure automation, and cybersecurity focus shaped through enterprise client delivery and postgraduate study.",
+        "Enterprise Azure delivery, infrastructure automation, DevOps and cloud security shaped through client work and postgraduate study.",
     },
     pipeline: {
       kicker: "Career Pipeline",
-      title: "From computer science foundation to secure cloud engineering.",
+      title: "From computer science to Azure cloud and security engineering.",
       copy:
-        "A career path across enterprise Azure delivery, cybersecurity study, and product engineering for safety-focused platforms.",
+        "A career path across enterprise Azure delivery, cybersecurity study and building safety-focused technology products.",
     },
     experience: {
       kicker: "Professional Experience",
-      title: "Enterprise cloud and DevOps delivery.",
+      title: "Azure cloud, integration and DevOps delivery.",
       copy:
-        "Client-facing work across Azure infrastructure, CI/CD automation, secure configuration, and integration platforms.",
+        "Client-facing work across Azure infrastructure, CI/CD automation, secure configuration and enterprise integrations.",
     },
     skills: {
       kicker: "Technical Capabilities",
-      title: "Cloud, DevOps, security, and software engineering.",
+      title: "Cloud, DevOps, security and automation.",
       copy:
-        "A focused technical foundation for building secure cloud environments, automated delivery workflows, integrations, and scalable services.",
+        "A practical technical foundation for secure cloud environments, automated delivery, integrations and infrastructure engineering.",
     },
     projects: {
       kicker: "Selected Projects",
-      title: "Practical platforms for safety, privacy, and secure access.",
+      title: "Projects across safety, privacy and secure infrastructure.",
       copy:
-        "Projects that apply software engineering, automation, and security thinking to real operational and product challenges.",
+        "Projects that apply engineering and security thinking to practical product, research and infrastructure challenges.",
     },
     certifications: {
       kicker: "Certifications",
@@ -121,18 +129,27 @@ export const portfolio = {
       kicker: "Final Deploy",
       title: "Ready to collaborate?",
       copy:
-        "Open to cloud, DevOps, platform engineering, and cybersecurity-aware software roles.",
+        "Open to Azure cloud, DevOps, platform engineering and cloud security opportunities across the UK.",
     },
   },
   positioning:
-    "Cloud & Software Engineer focused on secure automation, scalable cloud infrastructure, DevOps delivery, and cybersecurity-aware platforms.",
+    "Cloud Engineer focused on Azure, infrastructure automation, DevOps delivery and cloud security.",
   headline:
-    "I build secure cloud automation, scalable infrastructure, and developer-grade platforms.",
+    "I build and automate secure Azure cloud infrastructure.",
   summary:
-    "Cloud & Software Engineer with hands-on experience across Azure, DevOps, Infrastructure as Code, API integration, and cybersecurity-focused delivery.",
+    "Cloud Engineer with 1.5+ years of professional experience across Azure, DevOps, Infrastructure as Code, enterprise integration and secure cloud delivery.",
   location: "Guildford, UK",
   email: "muthurubanthilagar@gmail.com",
   resumeFile: "muthuruban_resume.pdf",
+  artifacts: [
+    {
+      name: "muthu-ruban-resume.pdf",
+      fileName: "muthuruban_resume.pdf",
+      size: "270.7 KB",
+      digest: "sha256: f707075fbb16afd4db73d2617b4ef1171d02a0e63638890ccccba8b33237e65c",
+      description: "Current resume",
+    },
+  ] satisfies ArtifactDownload[],
   socialLinks: {
     linkedin: {
       label: "LinkedIn",
@@ -147,33 +164,33 @@ export const portfolio = {
   } satisfies Record<string, ExternalLink>,
   metrics: [
     {
-      value: "2+",
-      label: "years experience",
-      detail: "Combined professional delivery across cloud, DevOps, and software engineering.",
+      value: "1.5+",
+      label: "years professional experience",
+      detail: "Enterprise delivery across Azure cloud, DevOps and infrastructure automation.",
       tone: "green",
     },
     {
-      value: "40%",
+      value: "60%",
       label: "faster ADF deployment",
-      detail: "GitHub Actions CI/CD automation for Azure Data Factory with GitHub Secrets.",
+      detail: "GitHub Actions CI/CD automation for Azure Data Factory using GitHub Secrets.",
       tone: "blue",
     },
     {
       value: "50%",
       label: "faster infrastructure setup",
-      detail: "Repeatable Azure infrastructure delivery with ARM Templates and DevOps controls.",
+      detail: "Repeatable Azure infrastructure delivery using ARM Templates and deployment controls.",
       tone: "cyan",
     },
     {
-      value: "3",
-      label: "flagship projects",
-      detail: "SafePlay SDK, FPL VPN, and Nova AI shaped around safety, privacy, and automation.",
+      value: "£700",
+      label: "SafePlay funding",
+      detail: "Winner of the University of Surrey Student Enterprise Ignite 2026 programme.",
       tone: "amber",
     },
     {
-      value: "MSc",
-      label: "Cybersecurity",
-      detail: "University of Surrey, 2025-2026.",
+      value: "15 Sep",
+      label: "MSc completion",
+      detail: "MSc Cyber Security, University of Surrey, completing in September 2026.",
       tone: "green",
     },
   ] satisfies Metric[],
@@ -184,9 +201,9 @@ export const portfolio = {
       title: "B.E. Computer Science",
       status: "completed",
       dateRange: "2020-2024",
-      outcome: "Built a software engineering base in algorithms, systems, and applied development.",
+      outcome: "Built a software engineering foundation in algorithms, development and problem solving.",
       detail:
-        "Completed B.E. Computer Science and Engineering at Velammal Institute of Technology, establishing the core engineering foundation behind later cloud and automation work.",
+        "Completed B.E. Computer Science and Engineering at Velammal Institute of Technology before moving into enterprise cloud consulting.",
       checkpoints: [
         "Computer science fundamentals",
         "Software development practice",
@@ -200,13 +217,13 @@ export const portfolio = {
       title: "Fusion Practices",
       status: "completed",
       dateRange: "Mar 2024-Sep 2025",
-      outcome: "Delivered enterprise cloud integration and automation across Azure and Oracle systems.",
+      outcome: "Delivered Azure cloud, integration and DevOps work for enterprise clients.",
       detail:
-        "Worked as Cloud Technical Consultant, translating client requirements into secure Azure delivery, CI/CD workflows, and integration pipelines.",
+        "Worked as a Cloud Technical Consultant, supporting Azure infrastructure, CI/CD, Infrastructure as Code and enterprise integration delivery.",
       checkpoints: [
-        "Azure integration delivery",
+        "Azure cloud delivery",
         "Infrastructure automation",
-        "Client-facing DevOps execution",
+        "Client-facing consulting",
       ],
       technologies: ["Azure", "ADF", "Terraform", "Azure DevOps", "Oracle Fusion"],
     },
@@ -215,14 +232,14 @@ export const portfolio = {
       nodeName: "azure_devops",
       title: "Imperial College London",
       status: "completed",
-      dateRange: "2024-2025",
-      outcome: "Reduced Azure Data Factory deployment time by 40%.",
+      dateRange: "Client engagement, 2024-2025",
+      outcome: "Reduced Azure Data Factory deployment time by 60%.",
       detail:
-        "Automated GitHub Actions CI/CD pipelines for Azure Data Factory using GitHub Secrets, while building ADF workflows that integrated Azure services with enterprise applications.",
+        "Automated GitHub Actions CI/CD pipelines for Azure Data Factory using GitHub Secrets and developed integration workflows connecting Azure services with third-party applications.",
       checkpoints: [
         "GitHub Actions pipeline automation",
-        "GitHub Secrets configuration",
-        "ADF middleware workflows",
+        "Terraform infrastructure automation",
+        "ADF integration workflows",
       ],
       technologies: ["GitHub Actions", "Azure Data Factory", "Terraform", "REST APIs"],
     },
@@ -231,64 +248,64 @@ export const portfolio = {
       nodeName: "infrastructure_security",
       title: "Institute of Cancer Research",
       status: "completed",
-      dateRange: "2025",
+      dateRange: "Client engagement, 2025",
       outcome: "Reduced infrastructure setup time by 50%.",
       detail:
-        "Led Azure infrastructure delivery using ARM Templates, Azure DevOps approvals, checks, library groups, VNets, subnets, and secure cloud configuration.",
+        "Contributed to Azure infrastructure delivery using ARM Templates, Azure DevOps release controls, VNets, subnets and secure cloud configuration.",
       checkpoints: [
         "ARM Template deployment",
         "Network segmentation",
-        "Secure approvals and release controls",
+        "Controlled release workflows",
       ],
-      technologies: ["ARM Templates", "VNets", "Subnets", "Azure DevOps", "Unit4"],
+      technologies: ["ARM Templates", "VNets", "Subnets", "Azure DevOps"],
     },
     {
       id: "cybersecurity_msc",
       nodeName: "cybersecurity_msc",
       title: "University of Surrey",
       status: "running",
-      dateRange: "2025-2026",
-      outcome: "MSc Cybersecurity in progress at Guildford.",
+      dateRange: "Sep 2025-Sep 2026",
+      outcome: "Completing MSc Cyber Security by 15 September 2026.",
       detail:
-        "Deepening secure systems, cloud security, risk management, and cybersecurity architecture knowledge through postgraduate study.",
+        "Postgraduate study covering cloud security, secure systems, network security, cyber risk and security architecture.",
       checkpoints: [
-        "Cloud security focus",
-        "Network security study",
-        "Security architecture thinking",
+        "Cloud security",
+        "Secure systems",
+        "Risk and security architecture",
       ],
       technologies: ["Cloud Security", "Network Security", "Risk Management"],
     },
     {
-      id: "product_engineering",
-      nodeName: "product_engineering",
-      title: "KalyTrex",
+      id: "safeplay",
+      nodeName: "safeplay",
+      title: "SafePlay",
       status: "running",
-      dateRange: "Nov 2025-Present",
-      outcome: "Building software for digital safety and user protection platforms.",
+      dateRange: "Current project",
+      outcome: "Winner of Student Enterprise Ignite 2026 with £700 in development funding.",
       detail:
-        "Working as Software Developer, contributing to product functionality, safer UX, and delivery workflows for interactive platform safety.",
+        "Building a child online safety platform for digital gaming, focused on making age and guardian safety requirements easier to apply consistently across supported games.",
       checkpoints: [
-        "Product engineering",
-        "Safety-focused platform delivery",
-        "CI/CD and team coordination",
+        "Child online safety",
+        "Age and guardian permissions",
+        "Developer-friendly game integration",
       ],
-      technologies: ["React", "APIs", "CI/CD", "Secure UX"],
+      technologies: ["Unity", "C#", "SDK", "Age Assurance", "Child Safety"],
     },
     {
       id: "next_release",
       nodeName: "next_release",
-      title: "Cloud Security / DevSecOps role",
+      title: "Cloud / Platform / Security role",
       status: "queued",
-      dateRange: "Next release",
-      outcome: "Targeting roles where cloud automation, platform engineering, and security meet.",
+      dateRange: "Next",
+      outcome: "Targeting roles where Azure cloud engineering, automation and security meet.",
       detail:
-        "Positioned for Cloud Security, DevSecOps, Cloud Platform Engineering, or secure automation roles with measurable delivery impact.",
+        "Seeking UK opportunities across Azure cloud engineering, platform engineering, DevOps and cloud security.",
       checkpoints: [
-        "Secure automation",
-        "Platform reliability",
-        "Infrastructure security",
+        "Azure cloud engineering",
+        "Platform and DevOps",
+        "Cloud security",
       ],
-      technologies: ["DevSecOps", "Azure", "Terraform", "Security Automation"],
+      technologies: ["Azure", "Terraform", "CI/CD", "Cloud Security"],
     },
   ] satisfies PipelineNode[],
   experience: [
@@ -297,51 +314,38 @@ export const portfolio = {
       role: "Cloud Technical Consultant",
       dates: "Mar 2024-Sep 2025",
       impact:
-        "Delivered secure cloud infrastructure, integration workflows, and DevOps automation for enterprise client environments.",
+        "Delivered Azure cloud infrastructure, integration workflows and DevOps automation across enterprise client engagements.",
       technologies: ["Azure", "ADF", "Terraform", "Azure DevOps", "Oracle Fusion", "REST APIs"],
       outcomes: [
-        "Built Terraform-based infrastructure automation for scalable Azure environments.",
-        "Created ADF workflows integrating Azure services, Oracle Fusion, and Unit4/Agresso.",
-        "Delivered secure configuration practices across VNets, subnets, IAM, and deployment controls.",
+        "Designed Terraform-based infrastructure automation for repeatable Azure environments.",
+        "Developed Azure Data Factory integration workflows connecting Azure services with third-party applications.",
+        "Applied secure configuration across identity, networking and infrastructure delivery.",
       ],
     },
     {
       organization: "Imperial College London",
-      role: "Azure Integration & DevOps Developer",
-      dates: "Client engagement, 2024-2025",
+      role: "Azure Developer",
+      dates: "Fusion Practices client engagement, 2024-2025",
       impact:
-        "Improved deployment reliability and reduced Azure Data Factory deployment time by 40%.",
+        "Automated Azure Data Factory delivery and reduced deployment time by 60%.",
       technologies: ["GitHub Actions", "GitHub Secrets", "ADF", "Azure", "Terraform"],
       outcomes: [
         "Automated CI/CD pipelines for Azure Data Factory using GitHub Actions.",
-        "Used GitHub Secrets to protect deployment credentials and environment configuration.",
-        "Built integration workflows that reduced manual handoffs and improved interoperability.",
+        "Designed Terraform-based infrastructure automation to support scalable cloud environments.",
+        "Developed ADF middleware workflows for Azure and third-party application integration.",
       ],
     },
     {
       organization: "Institute of Cancer Research",
-      role: "Lead Azure Infrastructure & DevOps Engineer",
-      dates: "Client engagement, 2025",
+      role: "Azure Infrastructure Engineer",
+      dates: "Fusion Practices client engagement, 2025",
       impact:
-        "Reduced infrastructure setup time by 50% through repeatable Azure infrastructure delivery.",
-      technologies: ["ARM Templates", "Azure DevOps", "VNets", "Subnets", "Library Groups"],
+        "Contributed to secure Azure infrastructure delivery and reduced environment setup time by 50%.",
+      technologies: ["ARM Templates", "Azure DevOps", "VNets", "Subnets", "IAM"],
       outcomes: [
-        "Led Azure infrastructure delivery using ARM Templates and Azure DevOps.",
-        "Implemented approvals, checks, and library groups for controlled releases.",
-        "Designed VNet and subnet structures for safer cloud segmentation.",
-      ],
-    },
-    {
-      organization: "KalyTrex",
-      role: "Software Developer",
-      dates: "Nov 2025-Present",
-      impact:
-        "Building product features and delivery workflows for digital safety and user protection platforms.",
-      technologies: ["React", "APIs", "CI/CD", "Product Engineering", "Security-aware UX"],
-      outcomes: [
-        "Developing safety-oriented platform functionality for interactive environments.",
-        "Supporting build, test, and deployment workflows.",
-        "Coordinating delivery priorities across product and engineering needs.",
+        "Developed ARM Templates for repeatable infrastructure deployment.",
+        "Managed Azure DevOps approvals, checks and library groups for controlled releases.",
+        "Designed VNet and subnet structures to support secure service connectivity and segmentation.",
       ],
     },
   ] satisfies ExperienceEvidence[],
@@ -569,37 +573,48 @@ export const portfolio = {
   ] satisfies SkillGroup[],
   projects: [
     {
-      name: "SafePlay SDK",
+      name: "SafePlay",
       status: "Building",
       problem:
-        "Online gaming platforms need stronger child-safety controls without making developer adoption heavy.",
+        "Games often handle child safety, age checks and guardian consent separately, creating inconsistent experiences for families and developers.",
       solution:
-        "An SDK and monitoring app concept with age verification, behavior monitoring, parental dashboards, and policy-based safety signals.",
-      stack: ["Python", "FastAPI", "React", "Safety tooling", "APIs"],
+        "A common child-safety layer for digital games that uses age and guardian permissions to support safer, age-appropriate experiences across supported titles.",
+      stack: ["Unity", "C#", "SDK", "Age Assurance", "Child Online Safety"],
       outcome:
-        "Creates a developer-friendly path for safer gaming experiences and future AI-driven safety recommendations.",
+        "Winner of the University of Surrey Student Enterprise Ignite 2026 programme, securing £700 in funding to support development.",
+    },
+    {
+      name: "LLM Security Gateway",
+      status: "Prototype",
+      problem:
+        "AI applications can expose sensitive data or grant tools more access than a task actually requires.",
+      solution:
+        "MSc research exploring a privacy and security gateway for governing LLM application access to tools, data and external services.",
+      stack: ["Cybersecurity", "LLM", "Access Governance", "Privacy", "Secure Design"],
+      outcome:
+        "Applies security architecture and least-privilege thinking to the growing use of agentic AI and connected tools.",
     },
     {
       name: "FPL VPN",
       status: "Deployed",
       problem:
-        "The team needed a cost-effective in-house VPN with clearer visibility into usage and endpoint readiness.",
+        "Fusion Practices needed a cost-effective in-house VPN with better visibility into usage and endpoint security readiness.",
       solution:
-        "Built a PyQt5 GUI, user monitoring, reporting, and vulnerability remediation flow for internal VPN operations.",
+        "Built an internal VPN application with a PyQt5 interface, reporting, user monitoring and vulnerability remediation workflows.",
       stack: ["Python", "PyQt5", "VPN", "Security", "Reporting"],
       outcome:
-        "Improved audit compliance readiness and reduced reliance on external tooling for routine VPN operations.",
+        "Reduced third-party dependency while improving secure connectivity, visibility and audit readiness.",
     },
     {
       name: "Nova AI",
       status: "Prototype",
       problem:
-        "AI assistants often lack privacy-first deployment controls and reliable task orchestration for personal workflows.",
+        "AI assistants often trade privacy and user control for convenience when automating personal workflows.",
       solution:
-        "A self-hosted assistant platform with task orchestration, API connectors, context management, and security-by-design controls.",
+        "A privacy-first self-hosted assistant concept with task orchestration, API connectors, context management and security-by-design controls.",
       stack: ["Python", "FastAPI", "LLM", "Self-hosted", "Privacy"],
       outcome:
-        "Frames AI automation as a controlled, inspectable platform rather than a black-box assistant.",
+        "Explores how personal AI automation can remain user-controlled, inspectable and privacy-conscious.",
     },
   ] satisfies Project[],
   certifications: [

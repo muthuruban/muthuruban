@@ -20,7 +20,7 @@ export function ProjectRepos() {
         <p className="section-copy">{portfolio.sections.projects.copy}</p>
       </div>
 
-      <div className="mt-8 grid gap-4 lg:grid-cols-3">
+      <div className="mt-8 grid gap-4 md:grid-cols-2">
         {portfolio.projects.map((project, index) => (
           <motion.article
             key={project.name}

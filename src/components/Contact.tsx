@@ -88,7 +88,7 @@ export function Contact() {
                   rel="noreferrer"
                   aria-label={portfolio.socialLinks.linkedin.ariaLabel}
                 >
-                  linkedin.com/in/muthu-ruban-t
+                  linkedin.com/in/muthu-ruban
                 </a>
               </div>
               <div className="grid grid-cols-1 gap-1 rounded-md border border-white/10 bg-white/5 px-3 py-2.5 sm:grid-cols-[88px_1fr] sm:gap-3">
